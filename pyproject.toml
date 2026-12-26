@@ -1,0 +1,80 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+test = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-socket>=0.7.0",
+    "respx>=0.21.0",
+    "ruff>=0.11.11",
+]
+
+[project]
+name = "llama-index-tools-crossly"
+version = "0.1.0"
+description = "LlamaIndex tools for Crossly: search, crosspost and delist listings, manage inventory, ship orders, answer offers and read sales across eBay, Poshmark, Mercari, Depop and more."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Crossly", email = "support@crossly.net" }]
+requires-python = ">=3.10,<4.0"
+keywords = ["llama-index", "llamaindex", "crossly", "agents", "tools", "crosslisting", "reselling", "ebay", "poshmark", "mercari", "depop"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+dependencies = [
+    "llama-index-core>=0.13.0,<0.15",
+    "httpx>=0.25.0,<1.0.0",
+    "pydantic>=2.7.4,<3.0.0",
+]
+
+[project.urls]
+Homepage = "https://crossly.net"
+Documentation = "https://crossly.net/docs"
+Source = "https://github.com/crossly-dev/llama-index-tools-crossly"
+Issues = "https://github.com/crossly-dev/llama-index-tools-crossly/issues"
+Changelog = "https://github.com/crossly-dev/llama-index-tools-crossly/blob/main/CHANGELOG.md"
+"API docs" = "https://crossly.net/docs/api-quickstart"
+
+[tool.hatch.build.targets.sdist]
+include = ["llama_index/", "tests/", "README.md", "LICENSE", "CHANGELOG.md"]
+exclude = ["**/BUILD"]
+
+[tool.hatch.build.targets.wheel]
+include = ["llama_index/"]
+exclude = ["**/BUILD"]
+
+[tool.llamahub]
+contains_example = false
+import_path = "llama_index.tools.crossly"
+
+[tool.llamahub.class_authors]
+CrosslyToolSpec = "crossly-dev"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["llama_index.tools.crossly"]
