@@ -1,6 +1,6 @@
 # Publish to PyPI when a GitHub Release is published (tag v0.1.0 for version 0.1.0).
 #
-# PyPI Trusted Publishing: no token is stored. This workflow (publish.yml, environment "pypi") must be registered
+# Publishes with the PYPI_API_TOKEN repo secret when set; otherwise PyPI Trusted Publishing: this workflow (publish.yml, environment "pypi") must be registered
 # as the project's trusted publisher on pypi.org; PyPI then accepts the job's OIDC identity and attaches PEP 740
 # attestations to the files. The release tag must match the version in pyproject.toml.
 name: publish
@@ -66,3 +66,6 @@ jobs:
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
           packages-dir: dist/
+          # The token every Crossly Python package publishes with; without it, PyPI Trusted Publishing (OIDC).
+          password: ${{ secrets.PYPI_API_TOKEN }}
+          attestations: ${{ secrets.PYPI_API_TOKEN == '' }}
