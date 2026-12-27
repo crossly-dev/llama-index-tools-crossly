@@ -1,13 +1,25 @@
-# LlamaIndex Tools Integration: Crossly
+<p align="center">
+  <a href="https://crossly.net"><img src="https://crossly.net/logo.png" alt="Crossly" height="64"></a>
+</p>
+<h1 align="center">llama-index-tools-crossly</h1>
+<p align="center">LlamaIndex tools for Crossly: let an agent search, crosspost and delist listings, manage inventory, ship orders and answer offers.</p>
+<p align="center">
+  <a href="https://crossly.net"><img src="https://raw.githubusercontent.com/crossly-dev/.github/main/badges/official-integration.svg" alt="Official Crossly integration" height="28"></a><br>
+  <a href="https://pypi.org/project/llama-index-tools-crossly/"><img src="https://img.shields.io/pypi/v/llama-index-tools-crossly" alt="PyPI"></a>
+  <a href="https://pypi.org/project/llama-index-tools-crossly/"><img src="https://img.shields.io/pypi/dm/llama-index-tools-crossly" alt="PyPI downloads"></a>
+  <a href="https://github.com/crossly-dev/llama-index-tools-crossly/actions/workflows/ci.yml"><img src="https://github.com/crossly-dev/llama-index-tools-crossly/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/crossly-dev/llama-index-tools-crossly/blob/main/LICENSE"><img src="https://img.shields.io/github/license/crossly-dev/llama-index-tools-crossly" alt="License"></a>
+</p>
+<p align="center">
+  <a href="https://crossly.net/docs">Docs</a> ·
+  <a href="https://crossly.net/docs/api-ai">Guide</a> ·
+  <a href="https://crossly.net/register">Free account</a> ·
+  <a href="https://github.com/crossly-dev">All Crossly repos</a>
+</p>
 
-[![ci](https://github.com/crossly-dev/llama-index-tools-crossly/actions/workflows/ci.yml/badge.svg)](https://github.com/crossly-dev/llama-index-tools-crossly/actions/workflows/ci.yml)
+## Quick start
 
-LlamaIndex tools for [Crossly](https://crossly.net), the crosslisting platform for resellers. With them an agent
-can work a seller's Crossly account: find and price listings, crosspost them to eBay, Poshmark, Mercari, Depop,
-Etsy and other marketplaces, delist, keep stock counts right, ship orders, answer offers and read the sales
-numbers.
-
-## Installation
+### Install
 
 ```bash
 pip install -U llama-index-tools-crossly
@@ -15,7 +27,7 @@ pip install -U llama-index-tools-crossly
 
 Python 3.10 or newer, `llama-index-core` 0.13 or 0.14.
 
-## Credentials
+### Credentials
 
 The tools authenticate with a Crossly **Personal Access Token** (it starts with `crossly_pat_`). Create one in
 Crossly under **Settings → Developer** ([create a free account](https://crossly.net/register)), then set it as
@@ -31,7 +43,7 @@ a read-only token is enough for the read-only tool set below.
 `CROSSLY_BASE_URL` (default `https://crossly.net/api`), or the `base_url` argument, points the tools at another
 server, for example the [Crossly mock API](https://github.com/crossly-dev/crossly-mock) in tests.
 
-## Usage
+### Use it in an agent
 
 ```python
 import asyncio
@@ -58,6 +70,13 @@ asyncio.run(main())
 ```
 
 Any LLM with tool calling works; install its LlamaIndex package (here `llama-index-llms-anthropic`).
+
+## Overview
+
+LlamaIndex tools for [Crossly](https://crossly.net), the crosslisting platform for resellers. With them an agent
+can work a seller's Crossly account: find and price listings, crosspost them to eBay, Poshmark, Mercari, Depop,
+Etsy and other marketplaces, delist, keep stock counts right, ship orders, answer offers and read the sales
+numbers.
 
 ## Tools
 
@@ -138,3 +157,13 @@ pytest tests          # mocked HTTP, no live calls
 - Issues: https://github.com/crossly-dev/llama-index-tools-crossly/issues
 
 MIT licensed.
+
+---
+
+<p align="center">
+  <a href="https://crossly.net"><img src="https://raw.githubusercontent.com/crossly-dev/.github/main/badges/crossly.svg" alt="Crossly"></a>
+</p>
+<p align="center">
+  <b>Crossly</b>: list once, sell everywhere.<br>
+  <a href="https://crossly.net">Website</a> · <a href="https://crossly.net/docs">API docs</a> · <a href="https://github.com/crossly-dev/crossly-sdk">SDK</a> · <a href="https://github.com/crossly-dev/crossly-cli">CLI</a> · <a href="https://github.com/crossly-dev/crossly-mcp">MCP</a> · <a href="https://github.com/crossly-dev">All repos</a>
+</p>
